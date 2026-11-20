@@ -1,0 +1,3 @@
+[submodule "libs/bigscreen-ui"]
+	path = libs/bigscreen-ui
+	url = https://invent.kde.org/libraries/bigscreen-ui
