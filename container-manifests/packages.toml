@@ -1,0 +1,62 @@
+services = [
+  "plasmalogin",
+  "NetworkManager",
+  "bluetooth",
+  "visiolite-wizard.service",
+]
+
+[dnf]
+install = [
+  # Network & Bluetooth
+  "NetworkManager",
+  "NetworkManager-wifi",
+  "bluez",
+  "bluez-tools",
+  "bluedevil",
+  # Audio (Pipewire)
+  "pipewire",
+  "wireplumber",
+  "pipewire-pulseaudio",
+  # HDMI-CEC Support
+  "libcec",
+  # Display-Manager & Plasma Bigscreen
+  "plasma-login-manager",
+  "plasma-bigscreen",
+  "plasma-nm",
+  "konsole",
+  "plasma-discover",
+  "plasma-discover-flatpak",
+  # Homemade Software
+  "python3-pyside6",
+  "python3-langtable",
+  "python3-dbus-next",
+  # Multimedia
+  "libbluray",
+  "libaacs",
+  "mpv",
+  "mpv-mpris",
+  "firefox",
+  "firefox-langpacks",
+  # Other
+  "flatpak",
+  "htop",
+  "wget",
+  # Drivers
+  "intel-media-driver",
+  "libva-intel-driver",
+  "libva-nvidia-driver",
+  "mesa-va-drivers-freeworld",
+  "open-vm-tools",
+  "open-vm-tools-desktop",
+]
+remove = [
+  "plasma-welcome",
+  "plasma-discover-packagekit",
+  "plasma-discover-offline-updates",
+]
+
+[flatpak]
+install = []
+
+[flatpak.remotes]
+flathub = "https://dl.flathub.org/repo/flathub.flatpakrepo"

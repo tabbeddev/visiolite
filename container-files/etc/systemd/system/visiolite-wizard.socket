@@ -1,0 +1,13 @@
+[Unit]
+Description=Visiolite Setup Wizard Socket
+
+[Socket]
+ListenStream=/run/visiolite/wizard.sock
+SocketUser=root
+SocketGroup=wheel
+SocketMode=0660
+RuntimeDirectory=visiolite
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

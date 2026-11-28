@@ -1,0 +1,4 @@
+/build
+/libs/libcache.json
+*.qm
+__pycache__

@@ -1,0 +1,10 @@
+[Unit]
+Description=Visiolite Setup Privileged Helper
+Requires=visiolite-wizard.socket
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/visiolite-wizard-daemon.py
+
+[Install]
+WantedBy=multi-user.target

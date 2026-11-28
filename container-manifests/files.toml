@@ -1,0 +1,8 @@
+delete = [
+  "/usr/share/applications/org.kde.plasma.emojier.desktop",
+  "/usr/share/applications/org.kde.kmenuedit.desktop",
+  # To access konsole use krunner instead
+  "/usr/share/applications/org.kde.konsole.desktop",
+  # GUI requires drag-n-drop to open something. replace it with our solution
+  "/usr/share/applications/mpv.desktop",
+]

@@ -1,0 +1,6 @@
+[customizations.installer.kickstart]
+contents = """
+network --bootproto=dhcp --device=link --activate --onboot=on
+rootpw --lock
+user --name=tvuser --groups=wheel --gecos="TV User"
+"""
