@@ -1,0 +1,6 @@
+module de.tabbeddev.visiolite
+depends QtQuick
+depends org.kde.coreaddons
+depends org.kde.kirigami
+depends org.kde.bigscreen.ui
+ScrollableColumn 1.0 ScrollableColumn.qml

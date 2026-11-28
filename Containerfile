@@ -30,3 +30,4 @@ COPY build/container-files/ /
 
 # 5. Finishing touches
 RUN python3 /tmp/a-services.py && rm /tmp/a-*
+RUN chown -R tvuser:tvuser /var/home/tvuser

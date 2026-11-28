@@ -141,7 +141,8 @@ class BluetoothBackend(QObject):
         self.stopPairing()
 
     def deviceConnected(self, address: QBluetoothAddress):
-        name = self._deviceNameCache[address.toString()]
+        address_str = address.toString()
+        name = self._deviceNameCache.get(address_str, address_str)
         print(f"[BT] {name} is now connected")
         # Yes it connects before pairing no I won't fix this
         self.statusUpdated.emit(name, "connecting")
@@ -149,7 +150,6 @@ class BluetoothBackend(QObject):
     def handleScanError(self, error):
         print("[BT] Discovery error:", error)
         print("[BT] Error string:", self._agent.errorString())
-        print("Cow")
         self._available = False
         self._scanning = False
         self.scanning.emit(self._scanning)
@@ -182,9 +182,9 @@ class BluetoothBackend(QObject):
 
     @Slot()
     def stopPairing(self):
-        print("[BT] Stopping scanning...")
         if not self._scanning:
             return
+        print("[BT] Stopping scanning...")
         self._rescanTimer.stop()
         if self._agent.isActive():
             self._agent.stop()

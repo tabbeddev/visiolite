@@ -10,7 +10,7 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
 from bluetoothBackend import BluetoothBackend
-from languageBackend import LanguageBackend
+from newLanguageBackend import LanguageBackend
 from socketBackend import SocketBackend
 
 ROOT_PATH = Path(__file__).absolute().parent
@@ -75,9 +75,17 @@ async def on_app_quit():
     await _set_shortcut_keys_async(APP_LAUNCHER_KEYS)
 
 
+def addDevImportPaths(engine: QQmlApplicationEngine):
+    files_root = Path(__file__).absolute().parents[2] / "container-files"
+    if files_root.is_dir():
+        print("Dev environment detected. Adding additional imports...")
+        engine.addImportPath(files_root / "usr" / "lib" / "qt6" / "qml")
+
+
 def app(disable_shortcuts: bool, disable_bluetooth: bool):
     app = QGuiApplication(sys.argv)
     engine = QQmlApplicationEngine()
+    addDevImportPaths(engine)
 
     langBackend = LanguageBackend(app, engine, ROOT_PATH)
     engine.rootContext().setContextProperty("langBackend", langBackend)

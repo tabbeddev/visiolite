@@ -16,20 +16,33 @@ BigscreenUI.ApplicationWindow {
     property int index: 0
     readonly property list<Item> pages: [
         PairingPage {
-            readonly property string icon: "network-bluetooth-symbolic"
+            readonly property string icon: "preferences-system-bluetooth"
             readonly property bool preventRevisit: true
             onContinueSetup: root.nextPage()
         },
         LanguagePage {
-            readonly property string icon: "globe-symbolic"
+            readonly property string icon: "preferences-desktop-locale"
             onLanguageChosen: root.nextPage()
         },
         WelcomePage {
-            readonly property string icon: "go-home-symbolic"
+            readonly property string icon: "preferences-desktop-emoticons"
             onContinueSetup: root.nextPage()
         },
         KeyboardPage {
-            readonly property string icon: "input-keyboard-symbolic"
+            readonly property string icon: "preferences-desktop-keyboard"
+            onKeyboardChosen: root.nextPage()
+        },
+        TimezonePage {
+            readonly property string icon: "preferences-system-time"
+            onTimezoneChosen: root.nextPage()
+        },
+        PasswordPage {
+            readonly property string icon: "preferences-system-user-sudo"
+            readonly property bool preventRevisit: true
+            onPasswordChosen: root.nextPage()
+        },
+        FinishPage {
+            readonly property string icon: "preferences-desktop-wallpaper"
         }
     ]
 
@@ -81,7 +94,11 @@ BigscreenUI.ApplicationWindow {
             text: qsTr("main.quit.premature")
         });
         quitAction.icon.name = "application-exit-symbolic";
-        quitAction.triggered.connect(prematureDialog.open);
+        if (root.index === root.pages.length - 1) {
+            quitAction.triggered.connect(Qt.quit);
+        } else {
+            quitAction.triggered.connect(prematureDialog.open);
+        }
         result.push(quitAction);
 
         sidebar.actions = result;

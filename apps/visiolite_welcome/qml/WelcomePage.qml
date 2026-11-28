@@ -31,7 +31,7 @@ BigscreenUI.ScrollablePage {
         }
 
         BigscreenUI.Button {
-            text: qsTr("page.welcome.continue")
+            text: qsTr("generic.continue")
             icon.name: "go-next-symbolic"
             focus: true
             onClicked: root.continueSetup()

@@ -20,7 +20,7 @@ BigscreenUI.ScrollablePage {
         standardButtons: T.Dialog.Yes | T.Dialog.No
 
         onAccepted: () => {
-            langBackend.selectLanguage(itemData.locale);
+            langBackend.selectLanguage(itemData.locale, itemData.alpha_3, itemData.country_alpha_2);
             root.languageChosen();
         }
 
@@ -29,26 +29,57 @@ BigscreenUI.ScrollablePage {
         contentItem: ColumnLayout {
             BigscreenUI.Label {
                 Layout.fillWidth: true
-                text: "Your selected language is not supported by Visiolite Applications. Do you still want to continue?"
+                text: "Your selected language is not supported by some applications. Do you still want to continue?\n\nYou can help translating Visiolite on Github: github.com/tabbeddev/visiolite"
                 wrapMode: Text.Wrap
             }
         }
     }
 
-    ColumnLayout {
-        SearchableList {
-            Layout.fillWidth: true
-            sourceModel: langBackend.languages ?? []
-            textRole: "name"
-            recommendsFilter: v => v.startsWith("d")
+    readonly property string _query: searchField.text.trim().toLowerCase()
 
-            onItemActivated: (itemData, index) => {
-                if (itemData.app_supported) {
-                    langBackend.selectLanguage(itemData.locale);
-                    root.languageChosen();
-                } else {
-                    notSupportedDialog.itemData = itemData;
-                    notSupportedDialog.open();
+    readonly property var filteredModel: {
+        const source = langBackend.languages;
+        if (!source) {
+            return [];
+        }
+        if (_query.length === 0) {
+            return source;
+        }
+
+        return source.filter(entry => entry["name"].toLowerCase().includes(_query) || entry["global_name"].toLowerCase().includes(_query));
+    }
+
+    ColumnLayout {
+        BigscreenUI.TextField {
+            id: searchField
+            placeholderText: qsTr("placeholder.search")
+            focus: true
+            Layout.fillWidth: true
+            KeyNavigation.down: listRepeater.itemAt(0)
+        }
+
+        Repeater {
+            id: listRepeater
+            model: root.filteredModel
+
+            delegate: BigscreenUI.ButtonDelegate {
+                required property var modelData
+                required property int index
+
+                Layout.fillWidth: true
+                text: modelData.name
+
+                KeyNavigation.up: index === 0 ? searchField : listRepeater.itemAt(index - 1)
+                KeyNavigation.down: index < listRepeater.count - 1 ? listRepeater.itemAt(index + 1) : null
+
+                onClicked: () => {
+                    if (modelData.supported) {
+                        langBackend.selectLanguage(modelData.locale, modelData.alpha_3, modelData.country_alpha_2);
+                        root.languageChosen();
+                    } else {
+                        notSupportedDialog.itemData = modelData;
+                        notSupportedDialog.open();
+                    }
                 }
             }
         }
