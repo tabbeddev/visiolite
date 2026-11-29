@@ -42,9 +42,11 @@ whitelisted_apps: set[str] = {"visiolite_welcome"}
 def ignore_app_files(directory: str, files: list[str]):
     directory_path = Path(directory)
     for file in files:
-        if directory_path.name == "__pycache__":
-            yield file
-        elif directory_path.name == "translations" and file.endswith(".ts"):
+        if (
+            directory_path.name == "__pycache__"
+            or "__pycache__" in file
+            or (directory_path.name == "translations" and file.endswith(".ts"))
+        ):
             yield file
 
 
@@ -57,7 +59,13 @@ def main():
         while True:
             resp = input("Continue? [y/n] ").lower().strip()
             if resp == "y":
-                shutil.rmtree(build_path)
+                try:
+                    shutil.rmtree(build_path)
+                except PermissionError:
+                    print(
+                        "Not the entire folder could be deleted due to a permission issue. Please delete it yourself"
+                    )
+                    return 2
                 break
             elif resp == "n":
                 return 1

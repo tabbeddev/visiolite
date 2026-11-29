@@ -1,2 +1,2 @@
 [Desktop Entry]
-Exec=python3 /usr/lib/visiolite_welcome
+Exec=python3 /usr/local/bin/visiolite_welcome

@@ -1,8 +1,8 @@
 [Unit]
-Description=Visiolite Setup Wizard Socket
+Description=Visiolite Welcome Socket
 
 [Socket]
-ListenStream=/run/visiolite/wizard.sock
+ListenStream=/run/visiolite/welcome.sock
 SocketUser=root
 SocketGroup=wheel
 SocketMode=0660

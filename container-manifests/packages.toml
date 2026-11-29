@@ -2,7 +2,7 @@ services = [
   "plasmalogin",
   "NetworkManager",
   "bluetooth",
-  "visiolite-wizard.service",
+  # "visiolite-welcome.service",
 ]
 
 [dnf]
