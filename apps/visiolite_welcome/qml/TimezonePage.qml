@@ -97,7 +97,6 @@ BigscreenUI.ScrollablePage {
         openFocusItem: drawerCloseButton
 
         content: Visiolite.ScrollableColumn {
-            // ColumnLayout {
             BigscreenUI.ButtonDelegate {
                 id: drawerCloseButton
                 text: qsTr("generic.back")
@@ -130,7 +129,6 @@ BigscreenUI.ScrollablePage {
                     KeyNavigation.down: index < drawerRepeater.count - 1 ? drawerRepeater.itemAt(index + 1) : null
                 }
             }
-            // }
         }
     }
 

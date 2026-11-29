@@ -257,8 +257,6 @@ class LanguageBackend(QObject):
             self._timezones[key] = sorted(val, key=lambda v: v["name"][2:])
 
         self.timezonesChanged.emit()
-        with open("temp.json", "w") as f:
-            json.dump(timezones, f)
 
     @Property(list, notify=languagesChanged)
     def languages(self):

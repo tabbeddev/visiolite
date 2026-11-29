@@ -36,8 +36,8 @@ Flickable {
         delayed: true
     }
     layer.effect: BigscreenUI.EdgeFadeEffect {
-        topFadeLength: root.atYBeginning ? 0 : 32
-        bottomFadeLength: root.atYEnd ? 0 : 32
+        topFadeLength: Math.min(root.contentY, 32)
+        bottomFadeLength: Math.min(Math.round(root.contentHeight - root.height - root.contentY), 32)
     }
 
     /*!
