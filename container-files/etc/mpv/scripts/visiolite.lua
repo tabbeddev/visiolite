@@ -8,8 +8,8 @@ local o = {
 opts.read_options(o, "visiolite")
 
 local audioO = {
-    enable = false,
-    meta_json = ""
+    enable   = false,
+    duration = 0
 }
 opts.read_options(audioO, "audiomode")
 
@@ -62,8 +62,8 @@ mp.add_key_binding(nil, "menu", function()
         -- If you want to cry, there's the corner ->
         { "Audio Language",      "script-binding select/select-aid",      audio_track_count > 1 },
         { "Video tracks",        "script-binding select/select-vid",      video_track_count > 1 and not audioO.enable },
-        { "Chapters",            "script-binding select/select-chapter",  chapters > 1 and audioO.meta_json == "" },
-        { "Tracks",              "script-binding audio/select-track",     chapters > 1 and audioO.meta_json ~= "" },
+        { "Chapters",            "script-binding select/select-chapter",  chapters > 1 and audioO.duration == 0 },
+        { "Tracks",              "script-binding audio/select-track",     chapters > 1 and audioO.duration > 0 },
         { "Playlist",            "script-binding select/select-playlist", mp.get_property_native("playlist-count") > 1 },
         { "More options",        "script-binding select/menu",            true },
         { "Exit",                "quit",                                  true },
