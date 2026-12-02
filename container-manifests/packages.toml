@@ -6,6 +6,7 @@ services = [
 ]
 
 [dnf]
+preinstall = ["rpmfusion-free-release-tainted"]
 install = [
   # Network & Bluetooth
   "NetworkManager",
@@ -26,10 +27,13 @@ install = [
   "konsole",
   "plasma-discover",
   "plasma-discover-flatpak",
+  "plasma-workspace-wallpapers",
   # Homemade Software
   "python3-pyside6",
   "python3-langtable",
   "python3-dbus-next",
+  "python3-pyudev",
+  "python3-discid",
   # Multimedia
   "libbluray",
   "libaacs",
@@ -37,6 +41,7 @@ install = [
   "mpv-mpris",
   "firefox",
   "firefox-langpacks",
+  "libdvdcss",
   # Other
   "flatpak",
   "htop",

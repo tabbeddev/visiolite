@@ -3,6 +3,7 @@ import tomllib, subprocess
 with open("/tmp/a-packages.toml", "rb") as f:
     toml = tomllib.load(f)
 
+subprocess.run(["dnf", "install", "-y"] + toml["dnf"]["preinstall"], check=True)
 subprocess.run(["dnf", "install", "-y"] + toml["dnf"]["install"], check=True)
 
 if toml["dnf"]["remove"]:

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Comment=Plays DVD Videos, Blu-Ray Discs and Audio CDs
+Exec=python3 /usr/local/bin/visiolite_discplayer
+Icon=drive-optical
+Name=Visiolite Discplayer
+GenericName=Play Optical Medium
+GenericName[de]=Optische Medien abspielen
+StartupNotify=true
