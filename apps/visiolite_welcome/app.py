@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 import sys
 import asyncio
 from dbus_next.message import Message
@@ -79,7 +78,7 @@ def addDevImportPaths(engine: QQmlApplicationEngine):
     files_root = Path(__file__).absolute().parents[2] / "container-files"
     if files_root.is_dir():
         print("Dev environment detected. Adding additional imports...")
-        engine.addImportPath(files_root / "usr" / "lib" / "qt6" / "qml")
+        engine.addImportPath(files_root / "usr" / "lib64" / "qt6" / "qml")
 
 
 def app(disable_shortcuts: bool, disable_bluetooth: bool):

@@ -133,12 +133,4 @@ BigscreenUI.ApplicationWindow {
     }
 
     initialPage: pages[0]
-
-    Component {
-        id: pushedPage
-
-        BigscreenUI.ScrollablePage {
-            title: "A pushed page"
-        }
-    }
 }

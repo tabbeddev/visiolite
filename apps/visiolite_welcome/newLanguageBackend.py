@@ -79,8 +79,6 @@ class LanguageBackend(QObject):
         with open("/usr/share/iso-codes/json/iso_3166-1.json") as f:
             country_json = json.load(f)["3166-1"]
 
-        translate_language = gettext.translation("iso_639-2", fallback=True).gettext
-        translate_country = gettext.translation("iso_3166-1", fallback=True).gettext
         locales = langtable.list_all_locales()
 
         def find_country_entry(territory: str):
@@ -94,7 +92,7 @@ class LanguageBackend(QObject):
                     return lang
 
         for locale in locales:
-            if "_" not in locale or "@" in locale:
+            if "_" not in locale or "@" in locale or not locale.endswith("UTF-8"):
                 continue
 
             language, territory = locale.split("_", 1)
@@ -115,6 +113,14 @@ class LanguageBackend(QObject):
 
             name = language_entry["name"]
             alpha_3 = language_entry["alpha_3"]
+
+            lang = [locale.split("_")[0]]
+            translate_language = gettext.translation(
+                "iso_639-2", fallback=True, languages=lang
+            ).gettext
+            translate_country = gettext.translation(
+                "iso_3166-1", fallback=True, languages=lang
+            ).gettext
 
             self._languages.append(
                 {
