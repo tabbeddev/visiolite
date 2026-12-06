@@ -1,2 +1,4 @@
 [Desktop Entry]
+Type=Application
+Name=Visiolite Welcome
 Exec=python3 /usr/local/bin/visiolite_welcome

@@ -56,6 +56,7 @@ BigscreenUI.ScrollablePage {
             focus: true
             Layout.fillWidth: true
             KeyNavigation.down: listRepeater.itemAt(0)
+            onAccepted: listRepeater.itemAt(0).forceActiveFocus()
         }
 
         Repeater {

@@ -29,6 +29,7 @@ BigscreenUI.ScrollablePage {
 
         onAccepted: () => {
             langBackend.selectTimezone(recommendedTimezoneRegion + "/" + recommendedTimezone.substring(5));
+            recommendedToggle.forceActiveFocus(); // Small workarround to restore focus for the next page
             root.timezoneChosen();
         }
 
@@ -122,6 +123,7 @@ BigscreenUI.ScrollablePage {
                     onClicked: () => {
                         contextDrawer.close();
                         langBackend.selectTimezone(contextDrawer.selectedRegion + "/" + modelData.name.substring(5));
+                        recommendedToggle.forceActiveFocus(); // Small workarround to restore focus for the next page
                         root.timezoneChosen();
                     }
 

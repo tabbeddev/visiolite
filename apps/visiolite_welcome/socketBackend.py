@@ -1,13 +1,48 @@
 from PySide6.QtGui import QGuiApplication
-from PySide6.QtCore import QObject
+from PySide6.QtCore import QObject, Slot
 import socket
 import json
 
+SOCKET_PATH = "/run/visiolite/welcome.sock"
+
 
 class SocketBackend(QObject):
-    def __init__(self, app: QGuiApplication):
+    def __init__(self, app: QGuiApplication, ignore_settings: bool):
         super().__init__(app)
+        self.ignore_settings = ignore_settings
 
-        self._socket = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    @Slot(dict)
+    def callSocket(self, message: dict) -> dict | None:
+        if self.ignore_settings:
+            return
 
-        app.aboutToQuit.connect(self._socket.close)
+        try:
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
+                client.settimeout(3)
+                client.connect(SOCKET_PATH)
+
+                print(f"[SOCKET] Calling with {message=}")
+
+                client.sendall((json.dumps(message) + "\n").encode())
+
+                chunks = []
+                while True:
+                    data = client.recv(4096)
+                    if not data:
+                        break
+                    chunks.append(data)
+                    if b"\n" in data:
+                        break
+
+                print("[SOCKET] Closed listening")
+
+                if not chunks:
+                    print("[SOCKET] Empty response received")
+
+                response = json.loads(b"".join(chunks))
+
+                if not response.get("ok", False):
+                    print("[SOCKET] Reponse ok was False")
+                    print("         Reponse:", response)
+        except (OSError, TimeoutError, ValueError) as e:
+            print(f"[SOCKET] Encountered {e.__class__.__name__}: {e.args=}")

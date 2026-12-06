@@ -94,11 +94,7 @@ BigscreenUI.ApplicationWindow {
             text: qsTr("main.quit.premature")
         });
         quitAction.icon.name = "application-exit-symbolic";
-        if (root.index === root.pages.length - 1) {
-            quitAction.triggered.connect(Qt.quit);
-        } else {
-            quitAction.triggered.connect(prematureDialog.open);
-        }
+        quitAction.triggered.connect(prematureDialog.open);
         result.push(quitAction);
 
         sidebar.actions = result;

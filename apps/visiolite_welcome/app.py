@@ -81,19 +81,21 @@ def addDevImportPaths(engine: QQmlApplicationEngine):
         engine.addImportPath(files_root / "usr" / "lib64" / "qt6" / "qml")
 
 
-def app(disable_shortcuts: bool, disable_bluetooth: bool):
+def app(disable_shortcuts: bool, disable_bluetooth: bool, ignore_settings: bool):
     app = QGuiApplication(sys.argv)
     engine = QQmlApplicationEngine()
     addDevImportPaths(engine)
 
-    langBackend = LanguageBackend(app, engine, ROOT_PATH)
+    socketBackend = SocketBackend(app, ignore_settings)
+    engine.rootContext().setContextProperty("socketBackend", socketBackend)
+
+    langBackend = LanguageBackend(
+        app, engine, ROOT_PATH, ignore_settings, socketBackend
+    )
     engine.rootContext().setContextProperty("langBackend", langBackend)
 
     btBackend = BluetoothBackend(app, disable_bluetooth)
     engine.rootContext().setContextProperty("btBackend", btBackend)
-
-    socketBackend = SocketBackend(app)
-    engine.rootContext().setContextProperty("socketBackend", socketBackend)
 
     engine.addImportPath(Path(__file__).parent)
     engine.loadFromModule("qml", "Main")

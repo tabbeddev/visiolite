@@ -1,5 +1,5 @@
 {
   "qt-qml.qmlls.additionalImportPaths": [
-    "${workspaceFolder}/container-files/usr/lib/qt6/qml"
+    "${workspaceFolder}/container-files/usr/lib64/qt6/qml"
   ]
 }

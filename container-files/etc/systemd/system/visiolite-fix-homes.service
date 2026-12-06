@@ -1,0 +1,13 @@
+[Unit]
+Description=Ensure user home directories exist
+After=local-fs.target systemd-tmpfiles-setup.service
+Before=display-manager.service graphical.target
+Wants=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/visiolite-fix-homes.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=graphical.target

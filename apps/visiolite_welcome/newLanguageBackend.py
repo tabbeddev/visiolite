@@ -1,17 +1,27 @@
 import json
 import gettext
-import langtable
 import xml.etree.ElementTree as ET
+from subprocess import run
 from pathlib import Path
-from typing import TypedDict
+from typing import Iterable, TypedDict
 
 from PySide6.QtCore import QObject, QTranslator, Signal, Slot, Property
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
+from kwin_virt_supported import KWIN_VIRTUAL_KEYBOARD_SUPPORTED
+from socketBackend import SocketBackend
+
 
 class IsNoneException(Exception):
     pass
+
+
+def list_all_locales() -> Iterable[str]:
+    result = run(
+        ("localectl", "list-locales"), capture_output=True, text=True, check=True
+    )
+    return result.stdout.splitlines()
 
 
 def raiseIfNone[T](value: T | None) -> T:
@@ -48,13 +58,22 @@ class LanguageBackend(QObject):
     keyboardsChanged = Signal()
     timezonesChanged = Signal()
 
-    def __init__(self, app: QGuiApplication, engine: QQmlApplicationEngine, root: Path):
+    def __init__(
+        self,
+        app: QGuiApplication,
+        engine: QQmlApplicationEngine,
+        root: Path,
+        ignore_settings: bool,
+        socket: SocketBackend,
+    ):
         super().__init__(app)
 
         self.app = app
         self.engine = engine
         self.qml_translator: QTranslator | None = None
         self.root_path = root
+        self.socket = socket
+        self.ignore_settings = ignore_settings
 
         self.available_translations = self.list_supported_translations()
 
@@ -64,6 +83,28 @@ class LanguageBackend(QObject):
 
         self.update_languages()
         self._select_translation("eng")
+
+    def write_plasma_setting(self, file: str, group: str, key: str, val: str | None):
+        if self.ignore_settings:
+            print(f"[LANG] Simulating plasma write with {file=} {group=} {key=} {val=}")
+            return
+        if not val:
+            return
+
+        return run(
+            (
+                "kwriteconfig6",
+                "--notify",
+                "--file",
+                file,
+                "--group",
+                group,
+                "--key",
+                key,
+                val,
+            ),
+            check=True,
+        )
 
     def list_supported_translations(self):
         return {
@@ -79,7 +120,7 @@ class LanguageBackend(QObject):
         with open("/usr/share/iso-codes/json/iso_3166-1.json") as f:
             country_json = json.load(f)["3166-1"]
 
-        locales = langtable.list_all_locales()
+        locales = list_all_locales()
 
         def find_country_entry(territory: str):
             for country in country_json:
@@ -217,7 +258,7 @@ class LanguageBackend(QObject):
                             "is_recommended": is_recommended,
                             "global_name": variant_name,
                             "name": prefix + translate_keyboard(variant_name),
-                            "id": f"{id}({variant_id})",
+                            "id": id + "-" + variant_id,
                         }
                     )
 
@@ -302,10 +343,40 @@ class LanguageBackend(QObject):
         self.update_keyboards(locale, langauge_alpha3)
         self.update_timezones(country_alpha2)
 
+        self.socket.callSocket({"action": "set-language", "locale": locale})
+        self.write_plasma_setting("plasma-localerc", "Formats", "LANG", locale)
+
+        # Technically is the virtual keyboard now dependant on the language and not the keyboard layout
+        # But as it is virtual it will not cause problems like on physical keyboards
+        # ... And I can't be bothered to do this now
+        layout = locale.split(".")[0]
+        if layout not in KWIN_VIRTUAL_KEYBOARD_SUPPORTED:
+            layout = "en_US"
+
+        self.write_plasma_setting(
+            "plasmakeyboardrc", "General", "enabledLocales", layout
+        )
+
     @Slot(str)
     def selectKeyboard(self, id: str):
         print(f"[LANG] QML selected keyboard {id=}")
 
+        self.socket.callSocket({"action": "set-keyboard", "layout": id})
+
+        variant = None
+        if "-" in id:
+            root, variant = id.split("-", 1)
+        else:
+            root = id
+
+        for k, v in {
+            "Use": "true",
+            "LayoutList": root,
+            "VariantList": variant,
+        }.items():
+            self.write_plasma_setting("kxkbrc", "Layout", k, v)
+
     @Slot(str)
     def selectTimezone(self, id: str):
         print(f"[LANG] QML selected timezone {id=}")
+        self.socket.callSocket({"action": "set-timezone", "timezone": id})

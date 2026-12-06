@@ -44,6 +44,7 @@ BigscreenUI.ScrollablePage {
             focus: true
             Layout.fillWidth: true
             KeyNavigation.down: recommendedToggle
+            onAccepted: recommendedToggle
         }
 
         BigscreenUI.SwitchDelegate {

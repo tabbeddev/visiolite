@@ -36,7 +36,7 @@ libs: list[ExternalLib] = [
 ]
 
 # Add apps from /apps to be installed to the OS image
-whitelisted_apps: set[str] = {"visiolite_welcome"}
+whitelisted_apps: set[str] = {"visiolite_welcome", "visiolite_discplayer"}
 
 
 def ignore_app_files(directory: str, files: list[str]):
@@ -166,6 +166,8 @@ def main():
         print("\nStep 3 failed: Building the operating system failed")
         return 1
 
+    # Step 4: Build the ISO file
+    # SELinux likes to intefer here, try sudo setenforce 0 in this case
     print(
         "[visiolite] [Step 4] Making an ISO file out of the operating system... (this requires root)"
     )

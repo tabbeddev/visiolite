@@ -21,8 +21,8 @@ RUN dnf swap ffmpeg-free ffmpeg -y --allowerasing
 
 RUN mkdir -p /etc/yum.repos.d && cp /usr/share/dnf5/repos.d/* /etc/yum.repos.d/
 
-# 3. Create user
-RUN useradd -mG wheel -s /bin/bash tvuser && echo "tvuser:iwanttobechanged" | chpasswd && chfn --full-name "TV User" tvuser
+# 3. Create user - User Directory will be created by Xsetup in /etc/plasmalogin
+RUN useradd -MG wheel -s /bin/bash tvuser && echo "tvuser:iwanttobechanged" | chpasswd && chfn --full-name "TV User" tvuser
 
 # 4. Copy everything else
 COPY container-files/ /
@@ -30,4 +30,3 @@ COPY build/container-files/ /
 
 # 5. Finishing touches
 RUN python3 /tmp/a-services.py && rm /tmp/a-*
-RUN chown -R tvuser:tvuser /var/home/tvuser

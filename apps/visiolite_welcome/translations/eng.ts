@@ -8,6 +8,55 @@
         <source>title.finish</source>
         <translation>Finalising</translation>
     </message>
+    <message>
+        <location filename="../qml/FinishPage.qml" line="16"/>
+        <source>guide.discover.title</source>
+        <translation>Meet „Discover“!</translation>
+    </message>
+    <message>
+        <location filename="../qml/FinishPage.qml" line="17"/>
+        <source>guide.discover.text</source>
+        <translation>Discover is the app store for KDE Plasma, where you can find a wide variety of applications. If there is a specific app you are looking for, you are very likely to find it there.
+Flathub is already configured as a software source, along with a collection of in-house apps optimized for Visiolite.
+Please note: There is no guarantee that all apps from Flathub will work with a remote control. Visiolite has limited control over this; if you encounter any issues, it is best to contact the respective app developer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/FinishPage.qml" line="22"/>
+        <source>guide.disc.title</source>
+        <translation>Play all sorts of optical mediums!</translation>
+    </message>
+    <message>
+        <location filename="../qml/FinishPage.qml" line="23"/>
+        <source>guide.disc.text</source>
+        <translation>With the Visiolite Discplayer, you can play audio CDs, Blu-rays, and DVDs – all within a sleek player optimized for remote control use.</translation>
+    </message>
+    <message>
+        <location filename="../qml/FinishPage.qml" line="28"/>
+        <source>guide.update.title</source>
+        <translation>A stable base</translation>
+    </message>
+    <message>
+        <location filename="../qml/FinishPage.qml" line="29"/>
+        <source>guide.update.text</source>
+        <translation>The foundation of Visiolite is immutable, meaning it is impossible for you to break anything. Your installed apps update independently of the base system, ensuring they are always up to date – giving you the best of both worlds.
+You can update both your system and your apps in the Visiolite Update Center.</translation>
+    </message>
+    <message>
+        <location filename="../qml/FinishPage.qml" line="41"/>
+        <source>page.finish.description</source>
+        <translation>That completes the initial setup. Once restarted, your TV will be ready for use.
+Thank you for trying out Visiolite!</translation>
+    </message>
+    <message>
+        <location filename="../qml/FinishPage.qml" line="48"/>
+        <source>page.finish.section</source>
+        <translation>What Visiolite can do</translation>
+    </message>
+    <message>
+        <location filename="../qml/FinishPage.qml" line="102"/>
+        <source>page.finish.button</source>
+        <translation>Reboot</translation>
+    </message>
 </context>
 <context>
     <name>KeyboardPage</name>
@@ -48,12 +97,12 @@
         <translation>Quit</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="114"/>
+        <location filename="../qml/Main.qml" line="110"/>
         <source>main.quit.premature.title</source>
         <translation>Quitting prematurely is not suppported!</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="122"/>
+        <location filename="../qml/Main.qml" line="118"/>
         <source>main.quit.premature.text</source>
         <translation>Quitting prematurely could result in problems. Do you still want to continue?</translation>
     </message>
@@ -99,15 +148,78 @@ Remote control with Smartphones and Computer via KDE Connect will be available a
     <message>
         <location filename="../qml/PairingPage.qml" line="77"/>
         <source>generic.continue</source>
-        <translation>Fortfahren</translation>
+        <translation>Continue</translation>
     </message>
 </context>
 <context>
     <name>PasswordPage</name>
     <message>
-        <location filename="../qml/PasswordPage.qml" line="11"/>
+        <location filename="../qml/PasswordPage.qml" line="12"/>
         <source>title.password</source>
         <translation>Password</translation>
+    </message>
+    <message>
+        <location filename="../qml/PasswordPage.qml" line="21"/>
+        <source>title.password.confirm</source>
+        <translation>Confirm password</translation>
+    </message>
+    <message>
+        <location filename="../qml/PasswordPage.qml" line="34"/>
+        <source>page.password.confirm.description</source>
+        <translation>To ensure that you have entered your password correctly, please enter the chosen password again.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PasswordPage.qml" line="41"/>
+        <source>page.password.confirm.placeholder</source>
+        <translation>Enter the same password here again...</translation>
+    </message>
+    <message>
+        <location filename="../qml/PasswordPage.qml" line="61"/>
+        <source>generic.back</source>
+        <translation>Back</translation>
+    </message>
+    <message>
+        <location filename="../qml/PasswordPage.qml" line="71"/>
+        <source>page.password.confirm.button</source>
+        <translation>Confirm password</translation>
+    </message>
+    <message>
+        <location filename="../qml/PasswordPage.qml" line="86"/>
+        <location filename="../qml/PasswordPage.qml" line="115"/>
+        <source>validation.error.empty</source>
+        <translation>You must enter a password</translation>
+    </message>
+    <message>
+        <location filename="../qml/PasswordPage.qml" line="89"/>
+        <source>validation.error.mismatch</source>
+        <translation>The passwords do not match</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/PasswordPage.qml" line="118"/>
+        <source>validator.error.minlength.%n</source>
+        <translation>
+            <numerusform>The password must have at least %n letter</numerusform>
+            <numerusform>The password must have at least %n letters</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/PasswordPage.qml" line="137"/>
+        <source>page.password.description</source>
+        <translation>Please choose a suitable administrator password now. This password will be required to, among other things:
+- Make system changes, such as performing system updates or resetting the system
+- Create or manage additional user accounts
+
+For security reasons, the password you type is not displayed. However, the on-screen keyboard remains visible. Please ensure that no unauthorized person can see the password as you enter it.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PasswordPage.qml" line="144"/>
+        <source>page.password.placeholder</source>
+        <translation>Enter your desired password here...</translation>
+    </message>
+    <message>
+        <location filename="../qml/PasswordPage.qml" line="160"/>
+        <source>generic.continue</source>
+        <translation>Continue</translation>
     </message>
 </context>
 <context>
@@ -123,12 +235,12 @@ Remote control with Smartphones and Computer via KDE Connect will be available a
         <translation>Time Zone Suggestion</translation>
     </message>
     <message>
-        <location filename="../qml/TimezonePage.qml" line="40"/>
+        <location filename="../qml/TimezonePage.qml" line="41"/>
         <source>page.timezone.express.heading</source>
         <translation>This time zone likely matches your language choice:</translation>
     </message>
     <message>
-        <location filename="../qml/TimezonePage.qml" line="62"/>
+        <location filename="../qml/TimezonePage.qml" line="63"/>
         <source>page.timezone.express.footer</source>
         <translation>Set this time zone?</translation>
     </message>
@@ -169,7 +281,7 @@ Remote control with Smartphones and Computer via KDE Connect will be available a
     <message>
         <location filename="../qml/WelcomePage.qml" line="34"/>
         <source>generic.continue</source>
-        <translation>Fortfahren</translation>
+        <translation>Continue</translation>
     </message>
 </context>
 </TS>

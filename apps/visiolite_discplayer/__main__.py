@@ -419,6 +419,7 @@ class DiscBackend(QObject):
 
 def app():
     app = QGuiApplication(sys.argv)
+    app.setDesktopFileName("de.tabbeddev.visiolite.discplayer")
 
     # Translation
     root_path = Path(__file__).absolute().parent

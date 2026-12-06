@@ -1,4 +1,6 @@
+import os
 from app import app
+from socketBackend import SOCKET_PATH
 import argparse
 
 
@@ -18,10 +20,21 @@ def parse_args():
         action="store_true",
         default=False,
     )
+    parser.add_argument(
+        "-i",
+        "--ignore-settings",
+        help="Don't write to any plasma settings file",
+        action="store_true",
+        default=False,
+    )
 
     return parser.parse_args()
 
 
 if __name__ == "__main__":
+    if not os.path.exists(SOCKET_PATH):
+        print("Socket does not exist. Asuming the first time setup has already ran")
+        exit()
+
     args = parse_args()
-    exit(app(args.ignore_shortcuts, args.disable_bluetooth))
+    exit(app(args.ignore_shortcuts, args.disable_bluetooth, args.ignore_settings))

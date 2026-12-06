@@ -2,7 +2,8 @@ services = [
   "plasmalogin",
   "NetworkManager",
   "bluetooth",
-  # "visiolite-welcome.service",
+  "visiolite-welcome.service",
+  "visiolite-fix-homes.service",
 ]
 
 [dnf]
@@ -30,13 +31,14 @@ install = [
   "plasma-workspace-wallpapers",
   # Homemade Software
   "python3-pyside6",
-  "python3-langtable",
   "python3-dbus-next",
   "python3-pyudev",
   "python3-discid",
+  "python3-musicbrainzngs",
   # Multimedia
   "libbluray",
   "libaacs",
+  "kodi",
   "mpv",
   "mpv-mpris",
   "firefox",
@@ -46,7 +48,8 @@ install = [
   "flatpak",
   "htop",
   "wget",
-  # Drivers
+  # Drivers and localisation
+  "glibc-all-langpacks",
   "intel-media-driver",
   "libva-intel-driver",
   "libva-nvidia-driver",
