@@ -43,6 +43,12 @@
     "Homepage": {
       "URL": "about:newtab",
       "StartPage": "homepage"
+    },
+    "Preferences": {
+      "media.gmp-widevinecdm.enable": {
+        "Value": true,
+        "Status": "locked"
+      }
     }
   }
 }
