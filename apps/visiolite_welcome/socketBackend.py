@@ -13,6 +13,8 @@ class SocketBackend(QObject):
 
     @Slot(dict)
     def callSocket(self, message: dict) -> dict | None:
+        print(f"[SOCKET] Calling with {message=}")
+
         if self.ignore_settings:
             return
 
@@ -20,8 +22,6 @@ class SocketBackend(QObject):
             with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
                 client.settimeout(3)
                 client.connect(SOCKET_PATH)
-
-                print(f"[SOCKET] Calling with {message=}")
 
                 client.sendall((json.dumps(message) + "\n").encode())
 

@@ -32,9 +32,10 @@ def parse_args():
 
 
 if __name__ == "__main__":
-    if not os.path.exists(SOCKET_PATH):
+    args = parse_args()
+
+    if not os.path.exists(SOCKET_PATH) and not args.ignore_settings:
         print("Socket does not exist. Asuming the first time setup has already ran")
         exit()
 
-    args = parse_args()
     exit(app(args.ignore_shortcuts, args.disable_bluetooth, args.ignore_settings))
