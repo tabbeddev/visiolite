@@ -60,10 +60,7 @@ def handle_command(msg: dict) -> dict:
             return {"ok": True}
 
         case "finish":
-            try:
-                run(("systemctl", "disable", "visiolite-welcome.service"), check=True)
-            except CalledProcessError:
-                return {"ok": False, "error": "failed-to-disable-service"}
+            run(("systemctl", "disable", "visiolite-welcome.service"))
 
             # The fedora repos just cause problems
             run(("flatpak", "remote-delete", "fedora"))
