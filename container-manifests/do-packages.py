@@ -16,5 +16,6 @@ for name, url in toml["flatpak"].get("remotes", {}).items():
 
 if toml["flatpak"]["install"]:
     subprocess.run(
-        ["flatpak", "install", "-y"] + toml["flatpak"]["install"], check=True
+        ["flatpak", "install", "--system", "-y"] + toml["flatpak"]["install"],
+        check=True,
     )

@@ -64,7 +64,10 @@ remove = [
 ]
 
 [flatpak]
-install = []
+install = [
+  # VacuumTube - Youtube TV Client with Adblocker, SponsorBlock + more
+  "rocks.shy.VacuumTube",
+]
 
 [flatpak.remotes]
 flathub = "https://dl.flathub.org/repo/flathub.flatpakrepo"
