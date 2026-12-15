@@ -32,28 +32,38 @@ Bitte beachte: Es ist nicht garantiert, dass alle Flathub-Apps mit einer Fernbed
     </message>
     <message>
         <location filename="../qml/FinishPage.qml" line="28"/>
+        <source>guide.kdeconnect.title</source>
+        <translation>Dein Handy als Fernbedienung</translation>
+    </message>
+    <message>
+        <location filename="../qml/FinishPage.qml" line="29"/>
+        <source>guide.kdeconnect.text</source>
+        <translation>Neben Maus, Tastatur und Bluetoothgeräten kannst du auch dein Smartphone (oder andere KDE Connect-kompatible Geräte) zur Fernsteuerung deines Fernsehers verwenden. Die Einrichtung ist im Startmenü unter dem Smartphone-Symbol zu finden.</translation>
+    </message>
+    <message>
+        <location filename="../qml/FinishPage.qml" line="34"/>
         <source>guide.update.title</source>
         <translation>Eine stabile Basis</translation>
     </message>
     <message>
-        <location filename="../qml/FinishPage.qml" line="29"/>
+        <location filename="../qml/FinishPage.qml" line="35"/>
         <source>guide.update.text</source>
         <translation>Die Basis von Visiolite ist unveränderlich. Es ist also unmöglich für dich etwas zu zerstören. Deine installierten Apps updaten unabhängig vom Basissystem, weswegen sie immer aktuell sind. Damit bekommst du das beste von beiden Welten.
 Im Visiolite Updatecenter kannst du dein System sowie deine Apps updaten.</translation>
     </message>
     <message>
-        <location filename="../qml/FinishPage.qml" line="41"/>
+        <location filename="../qml/FinishPage.qml" line="47"/>
         <source>page.finish.description</source>
         <translation>Damit wäre die Ersteinrichtung abgeschlossen. Nach einem Neustart ist dein Fernseher dann betriebsbereit.
 Danke, dass du Visiolite ausprobierst!</translation>
     </message>
     <message>
-        <location filename="../qml/FinishPage.qml" line="48"/>
+        <location filename="../qml/FinishPage.qml" line="54"/>
         <source>page.finish.section</source>
         <translation>Was Visiolite alles kann</translation>
     </message>
     <message>
-        <location filename="../qml/FinishPage.qml" line="102"/>
+        <location filename="../qml/FinishPage.qml" line="111"/>
         <source>page.finish.button</source>
         <translation>Neustarten</translation>
     </message>
@@ -76,7 +86,7 @@ Danke, dass du Visiolite ausprobierst!</translation>
         <translation>Suchen...</translation>
     </message>
     <message>
-        <location filename="../qml/KeyboardPage.qml" line="53"/>
+        <location filename="../qml/KeyboardPage.qml" line="54"/>
         <source>page.keyboard.show_only_recommended</source>
         <translation>Nur empfohlene Tastenbelegungen anzeigen</translation>
     </message>

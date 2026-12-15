@@ -23,6 +23,12 @@ BigscreenUI.ScrollablePage {
             text: qsTr("guide.disc.text"),
             icon: "media-optical"
         },
+        // Info about KDE Connect
+        {
+            title: qsTr("guide.kdeconnect.title"),
+            text: qsTr("guide.kdeconnect.text"),
+            icon: "kdeconnect"
+        },
         // Info about System Updates
         {
             title: qsTr("guide.update.title"),
@@ -82,16 +88,19 @@ BigscreenUI.ScrollablePage {
 
                     Layout.column: 1
                     Layout.row: index
+                    Layout.fillWidth: true
 
                     BigscreenUI.Label {
                         type: BigscreenUI.Label.Title
                         text: lay.modelData.title
                         wrapMode: Text.Wrap
+                        Layout.fillWidth: true
                     }
 
                     BigscreenUI.Label {
                         text: lay.modelData.text
                         wrapMode: Text.Wrap
+                        Layout.fillWidth: true
                     }
                 }
             }

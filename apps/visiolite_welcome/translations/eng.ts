@@ -32,28 +32,38 @@ Please note: There is no guarantee that all apps from Flathub will work with a r
     </message>
     <message>
         <location filename="../qml/FinishPage.qml" line="28"/>
+        <source>guide.kdeconnect.title</source>
+        <translation>Your smartphone as your remote</translation>
+    </message>
+    <message>
+        <location filename="../qml/FinishPage.qml" line="29"/>
+        <source>guide.kdeconnect.text</source>
+        <translation>In addition to a mouse, keyboard, and Bluetooth devices, you can also use your smartphone (or other KDE Connect-compatible devices) to remotely control your television. You can set this up via the smartphone icon in the start menu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/FinishPage.qml" line="34"/>
         <source>guide.update.title</source>
         <translation>A stable base</translation>
     </message>
     <message>
-        <location filename="../qml/FinishPage.qml" line="29"/>
+        <location filename="../qml/FinishPage.qml" line="35"/>
         <source>guide.update.text</source>
         <translation>The foundation of Visiolite is immutable, meaning it is impossible for you to break anything. Your installed apps update independently of the base system, ensuring they are always up to date – giving you the best of both worlds.
 You can update both your system and your apps in the Visiolite Update Center.</translation>
     </message>
     <message>
-        <location filename="../qml/FinishPage.qml" line="41"/>
+        <location filename="../qml/FinishPage.qml" line="47"/>
         <source>page.finish.description</source>
         <translation>That completes the initial setup. Once restarted, your TV will be ready for use.
 Thank you for trying out Visiolite!</translation>
     </message>
     <message>
-        <location filename="../qml/FinishPage.qml" line="48"/>
+        <location filename="../qml/FinishPage.qml" line="54"/>
         <source>page.finish.section</source>
         <translation>What Visiolite can do</translation>
     </message>
     <message>
-        <location filename="../qml/FinishPage.qml" line="102"/>
+        <location filename="../qml/FinishPage.qml" line="111"/>
         <source>page.finish.button</source>
         <translation>Reboot</translation>
     </message>
@@ -76,7 +86,7 @@ Thank you for trying out Visiolite!</translation>
         <translation>Search...</translation>
     </message>
     <message>
-        <location filename="../qml/KeyboardPage.qml" line="53"/>
+        <location filename="../qml/KeyboardPage.qml" line="54"/>
         <source>page.keyboard.show_only_recommended</source>
         <translation>Only show recommended layouts</translation>
     </message>
