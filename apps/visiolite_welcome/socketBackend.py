@@ -38,6 +38,7 @@ class SocketBackend(QObject):
 
                 if not chunks:
                     print("[SOCKET] Empty response received")
+                    return
 
                 response = json.loads(b"".join(chunks))
 
