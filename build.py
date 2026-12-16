@@ -6,12 +6,15 @@ import json
 import shutil
 
 build_path = Path("build").absolute()
+build_root = str(Path(__file__).parent)
 
 files_path = build_path / "container-files"
 
 apps_path = Path("apps").absolute()
 external_libs_path = Path("libs").absolute()
 libcache_path = external_libs_path / "libcache.json"
+
+dnf_cache_path = Path("dnf-cache").absolute()
 
 
 class ExternalLib(TypedDict):
@@ -146,10 +149,13 @@ def main():
         shutil.copytree(app_folder, dst, ignore=ignore_app_files, dirs_exist_ok=True)
 
     # Step 3: Building base os image
+    # SELinux likes to intefer here, try sudo setenforce 0 in this case
     print(
         "[visiolite] [Step 3] Building the operating system (this requires root, a sudo prompt will follow)"
     )
-    build_root = str(Path(__file__).parent)
+
+    dnf_cache_path.mkdir(exist_ok=True)
+
     tag = "localhost/visiolite:latest"
     process = subprocess.run(
         (
@@ -157,6 +163,8 @@ def main():
             "podman",
             "build",
             "--net=host",
+            "-v",
+            str(dnf_cache_path) + ":/var/cache/libdnf5",
             "-t",
             tag,
             build_root,
@@ -167,7 +175,6 @@ def main():
         return 1
 
     # Step 4: Build the ISO file
-    # SELinux likes to intefer here, try sudo setenforce 0 in this case
     print(
         "[visiolite] [Step 4] Making an ISO file out of the operating system... (this requires root)"
     )
