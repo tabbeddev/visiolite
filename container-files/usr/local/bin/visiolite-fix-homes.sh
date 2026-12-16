@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Xsetup - run as root before the login dialog appears
-# Visiolite uses it to check for missing home directories
+# Check for missing home directories and creates them if needed
 set -euo pipefail
 
 SKEL_DIR="/etc/skel"

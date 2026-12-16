@@ -21,7 +21,7 @@ RUN dnf swap ffmpeg-free ffmpeg -y --allowerasing
 
 RUN mkdir -p /etc/yum.repos.d && cp /usr/share/dnf5/repos.d/* /etc/yum.repos.d/
 
-# 3. Create user - User Directory will be created by Xsetup in /etc/plasmalogin
+# 3. Create user - User Directory will be created by visiolite-fix-homes on bootup
 RUN useradd -MG wheel -s /bin/bash tvuser && echo "tvuser:iwanttobechanged" | chpasswd && chfn --full-name "TV User" tvuser
 
 # 4. Copy everything else
